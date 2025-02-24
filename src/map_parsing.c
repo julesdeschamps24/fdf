@@ -95,6 +95,8 @@ static int	count_x(t_coordinates *coor, int *i)
 			(*i)++;
 		while (coor->map[*i] != '\n' && coor->map[*i] != ' ')
 			(*i)++;
+		if (coor->map[*i - 1] == ' ' && coor->map[*i] == '\n')
+			break ;
 		x++;
 	}
 	return (x);
@@ -103,7 +105,7 @@ static int	count_x(t_coordinates *coor, int *i)
 static void	init_coor(t_coordinates *coor)
 {
 	int	i;
-	int x;
+	int	x;
 
 	i = 0;
 	x = 0;
@@ -112,15 +114,17 @@ static void	init_coor(t_coordinates *coor)
 	{
 		if (coor->max_y == 0 && coor->map[i] != '\n')
 			coor->max_x = count_x(coor, &i);
+		x = count_x(coor, &i);
 		if (coor->map[i] == '\n')
 			coor->max_y++;
-		x = count_x(coor, &i);
-		if(coor->max_x != x)
-			printf("%d\n", x);
+		if (coor->max_x != x && coor->max_y > 1)
+		{
+			write(2, INVALID_MAP_MSG, 12);
+			coor->valid = false;
+			return ;
+		}
 		i++;
 	}
-	printf("x: %d\n", coor->max_x);
-	printf("y: %d\n", coor->max_y);
 }
 
 t_coordinates	*map_parse(char *av)
@@ -131,6 +135,12 @@ t_coordinates	*map_parse(char *av)
 	if (!coor)
 		return (NULL);
 	init_coor(coor);
+	if (coor->valid == false)
+	{
+		free(coor->map);
+		free(coor);
+		return (NULL);
+	}
 	free(coor->map);
 	return (coor);
 }
