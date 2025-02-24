@@ -43,5 +43,6 @@ void	my_pixel_put(t_data *img, int x, int y, int color);
 
 //parsing
 t_coordinates	*map_parse(char *av);
+void	init_coor(t_coordinates *coor);
 
 #endif

@@ -18,6 +18,7 @@ SRC = fdf.c \
 	  error.c \
 	  mlx_func.c \
 	  map_parsing.c \
+	  coord_calc.c \
 
 B_SRC = 
 
