@@ -2,16 +2,22 @@ NAME = fdf
 B_NAME = fdf_bonus
 
 CC=cc
-CFLAGS= -Wall -Wextra -I incs -I libft -g #TODO  -Werror
+CFLAGS= -Wall -Wextra -I incs -I libft -I mlx -g #TODO  -Werror
+LDFLAGS = $(shell pkg-config --libs x11 xext)
 
 LIBFT_DIR = libft/
+MLX_DIR = mlx/
 SRC_DIR = src/
 BNS_DIR = bonus/
 OBJ_DIR = obj/
 B_OBJ_DIR = b_obj/
 LIBFT = $(LIBFT_DIR)libft.a
+MLX = $(MLX_DIR)libmlx.a
 
-SRC = fdf.c
+SRC = fdf.c \
+	  error.c \
+	  mlx_func.c \
+	  map_parsing.c \
 
 B_SRC = 
 
@@ -21,6 +27,8 @@ B_OBJ = $(B_SRC:.c=.o)
 OBJS = $(addprefix $(OBJ_DIR), $(OBJ))
 B_OBJS = $(addprefix $(B_OBJ_DIR), $(B_OBJ))
 
+ARGS = maps/42.fdf
+
 all: $(NAME)
 
 bonus: $(B_NAME)
@@ -28,8 +36,8 @@ bonus: $(B_NAME)
 $(B_NAME): $(B_OBJS) $(LIBFT)
 	$(CC) $(CFLAGS) $(B_OBJS) $(LIBFT) -o $(B_NAME)
 
-$(NAME): $(OBJS) $(LIBFT)
-	$(CC) $(CFLAGS) $(OBJS) $(LIBFT) -o $(NAME)
+$(NAME): $(OBJS) $(LIBFT) $(MLX)
+	$(CC) $(CFLAGS) $(LDFLAGS) $(OBJS) $(MLX) $(LIBFT) -o $(NAME)
 
 $(OBJ_DIR)%.o : $(SRC_DIR)%.c | $(OBJ_DIR)
 	$(CC) $(CFLAGS) $< -c  -o $@
@@ -43,12 +51,16 @@ $(OBJ_DIR):
 $(B_OBJ_DIR):
 	mkdir -p b_obj
 
+$(MLX):
+	make -C mlx
+
 $(LIBFT):
-	make -sC libft
+	make -C libft
 
 
 fclean: clean
 	make fclean -sC $(LIBFT_DIR)
+	make clean -sC $(MLX_DIR)
 	rm -f $(B_NAME) $(NAME)
 	rm -rf $(OBJ_DIR) $(B_OBJ_DIR)
 
