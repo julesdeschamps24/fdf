@@ -84,35 +84,39 @@ static t_coordinates	*check_map(char *av)
 	return (coor);
 }
 
+static int	count_x(t_coordinates *coor, int *i)
+{
+	int	x;
 
-// static int count_x()
+	x = 0;
+	while (coor->map[*i] != '\n')
+	{
+		while (coor->map[*i] && coor->map[*i] == ' ')
+			(*i)++;
+		while (coor->map[*i] != '\n' && coor->map[*i] != ' ')
+			(*i)++;
+		x++;
+	}
+	return (x);
+}
 
 static void	init_coor(t_coordinates *coor)
 {
 	int	i;
-	// int x;
+	int x;
 
 	i = 0;
-	// x = 0;
+	x = 0;
 	printf("%s\n", coor->map);
 	while (coor->map[i])
 	{
 		if (coor->max_y == 0 && coor->map[i] != '\n')
-		{
-			while (coor->map[i] && coor->map[i] == ' ')
-				i++;
-			while (coor->map[i] != '\n' && coor->map[i] != ' ')
-				i++;
-			coor->max_x++;
-		}
+			coor->max_x = count_x(coor, &i);
 		if (coor->map[i] == '\n')
-		{
-			// if(x < coor->max_x || x > coor->max_x)
-				// printf("%d\n", x);
 			coor->max_y++;
-			// x = 0;
-		}
-		// x++;
+		x = count_x(coor, &i);
+		if(coor->max_x != x)
+			printf("%d\n", x);
 		i++;
 	}
 	printf("x: %d\n", coor->max_x);
