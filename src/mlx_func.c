@@ -12,7 +12,7 @@ int	key_close_win(int key, void *mlx)
 	if (key == 65307)
 		mlx_loop_end(mlx);
 	else
-		printf("touch: %d\n", key);
+		printf("touche toi: %d\n", key);
 	return (0);
 }
 

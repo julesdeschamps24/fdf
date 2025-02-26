@@ -2,7 +2,7 @@ NAME = fdf
 B_NAME = fdf_bonus
 
 CC=cc
-CFLAGS= -Wall -Wextra -I incs -I libft -I mlx -g #TODO  -Werror
+CFLAGS= -Wall -Wextra -I incs -I libft -I mlx -lm -g #TODO  -Werror remove ofast
 LDFLAGS = $(shell pkg-config --libs x11 xext)
 
 LIBFT_DIR = libft/
@@ -19,6 +19,9 @@ SRC = fdf.c \
 	  mlx_func.c \
 	  map_parsing.c \
 	  coord_calc.c \
+	  free.c \
+	  calc_utils.c \
+	  conversion.c\
 
 B_SRC = 
 
