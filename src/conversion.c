@@ -68,10 +68,13 @@ static void	add_points(t_point *points, t_coordinates *coor, size_t *i, size_t y
 	int		height_ref;
 
 	j = 0;
+	height_ref = 0;
 	if (coor->lowest < 0)
 	{
 		if ((coor->lowest * -1) > coor->highest)
 			height_ref = (coor->lowest * -1);
+		else
+			height_ref = (coor->highest);
 	}
 	else
 		height_ref = coor->highest;
@@ -79,7 +82,13 @@ static void	add_points(t_point *points, t_coordinates *coor, size_t *i, size_t y
 	{
 		(points + *i)->x = ((float)j / (coor->max_x - 1));
 		(points + *i)->y = ((float)y / (coor->max_y - 1));
-		(points + *i)->z = ((float)coor->z[*i] / height_ref);
+		if(height_ref != 0)
+			(points + *i)->z = ((float)coor->z[*i] / height_ref);
+		else
+			(points + *i)->z = 0;
+		printf("x: %f\n", (points + *i)->x);
+		printf("y: %f\n", (points + *i)->y);
+		printf("z: %f\n", (points + *i)->z);
 		++(*i);
 		++j;
 	}
@@ -116,7 +125,6 @@ static void new_prime(t_prime_data *p_data)
 		p_data->offset_y = (HEIGHT - (p_data->max_y - p_data->min_y)) / 2 - p_data->min_y;
 		(p_data->prime + i)->x += p_data->offset_x;
 		(p_data->prime + i)->y += p_data->offset_y;
-		printf("x: %f\ny: %f\n", (p_data->prime + i)->x, (p_data->prime + i)->y);
 		i++;
 	}
 
@@ -161,8 +169,8 @@ static void prime_calc(t_prime_data *p_data, t_point *points)
 	{
 		(p_data->scaled + i)->x = (points + i)->x * WIDTH;
 		(p_data->scaled + i)->y = (points + i)->y * WIDTH;
-		(p_data->prime + i)->x = ((p_data->scaled + i)->x - (p_data->scaled + i)->y) * cos(0.5);
-		(p_data->prime + i)->y = ((p_data->scaled + i)->x + (p_data->scaled + i)->y) * sin(0.5) - (points + i)->z;
+		(p_data->prime + i)->x = ((p_data->scaled + i)->x - (p_data->scaled + i)->y) * cos(210);
+		(p_data->prime + i)->y = ((p_data->scaled + i)->x + (p_data->scaled + i)->y) * sin(30) - (points + i)->z;
 		i++;
 	}
 	p_data->size = points->size;
