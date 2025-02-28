@@ -22,6 +22,7 @@ SRC = fdf.c \
 	  free.c \
 	  calc_utils.c \
 	  conversion.c\
+	  print_map.c \
 
 B_SRC = 
 

@@ -6,7 +6,7 @@
 # include <stddef.h>
 # include <stdio.h>
 
-#define WIDTH 1280 
+#define WIDTH 1200 
 #define HEIGHT 900
 
 typedef struct s_data
@@ -17,6 +17,13 @@ typedef struct s_data
 	int				line_length;
 	int				endian;
 }					t_data;
+
+typedef struct s_mlx
+{
+	void	*mlx;
+	void	*win;
+	t_data	img;
+}	t_mlx;
 
 typedef struct s_color
 {
@@ -40,13 +47,11 @@ typedef struct s_prime_data
 	double min_x;
 	double max_y;
 	double min_y;
-	double width;
-	double height;
-	double scale_x;
-	double scale_y;
-	double f_scale;
-	double offset_x;
-	double offset_y;
+	int scale_x;
+	int scale_y;
+	int f_scale;
+	int offset_x;
+	int offset_y;
 	int size;
 } t_prime_data;
 
@@ -93,5 +98,9 @@ void				free_coor(t_coordinates *coor);
 //conversion 
 t_point	*init_three_dim(t_coordinates *coor);
 t_prime_data *prime_conversion(t_point *points);
+
+// print
+void display_map(t_prime_data *p_data, t_coordinates *coor);
+
 
 #endif
