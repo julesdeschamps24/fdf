@@ -57,10 +57,10 @@ $(B_OBJ_DIR):
 	mkdir -p b_obj
 
 $(MLX):
-	make -C mlx
+	make -sC mlx -j
 
 $(LIBFT):
-	make -C libft
+	make -sC libft -j
 
 
 fclean: clean

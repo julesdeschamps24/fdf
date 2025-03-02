@@ -47,13 +47,19 @@ typedef struct s_prime_data
 	double min_x;
 	double max_y;
 	double min_y;
-	int scale_x;
-	int scale_y;
 	int f_scale;
 	int offset_x;
 	int offset_y;
 	int size;
 } t_prime_data;
+
+typedef struct s_line_segment
+{
+	double	x0;
+	double	y0;
+	double	x1;
+	double	y1;
+}	t_line_segment;
 
 
 //init 3d juste a changer int en float
