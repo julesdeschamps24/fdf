@@ -15,9 +15,12 @@ void draw_line(t_line_segment seg, t_mlx *lbx)
 {
 	int sx;
 	int sy;
-	int i;
+    int dx = abs((int)seg.x1 - (int)seg.x0);
+    int dy = abs((int)seg.y1 - (int)seg.y0);
+	int steps;
+	double Xinc;
+	double Yinc;
 
-	i = 0;
 	if (seg.x0 < seg.x1)
 		sx = 1;
 	else 
@@ -26,20 +29,71 @@ void draw_line(t_line_segment seg, t_mlx *lbx)
 		sy = 1;
 	else 
 		sy = -1;
-	
-	my_pixel_put(&lbx->img, seg.x0, seg.y0, 0xFFFFFF);
-	mlx_put_image_to_window(lbx->mlx, lbx->win, lbx->img.img, 0, 0);
+	if(dx > dy)
+	{
+		steps = dx;
+	}
+	else
+	{
+		steps = dy;
+	}
+	Xinc = dx / (double)steps;
+	Yinc = dy / (double)steps;
+	double incr;
+	if(dx > dy)
+		incr = Yinc + 0.5;
+	else
+		incr = Xinc + 0.5;
+	int i = 1;
+	// printf("x %f\n", Xinc);
+	// printf("y %f\n", Yinc);
+	// printf("start y: %d\n", (int)seg.y0);
+	// printf("end y:%d\n", (int)seg.y1);
+	while ((int)seg.x0 != (int)seg.x1 && (int)seg.y0 != (int)seg.y1)
+	{
+	// printf("start x: %d\n", (int)seg.x0);
+	// printf("end x: %d\n", (int)seg.x1);
+		if(dx > dy)
+		{
+			my_pixel_put(&lbx->img, seg.x0, seg.y0, 0xFFFFFF);
+			seg.x0 += sx;
+			if((int)incr == i)
+			{
+				i++;
+				seg.y0 += sy;
+			}
+			incr += Yinc;
+		}
+		else
+		{
+			my_pixel_put(&lbx->img, seg.x0, seg.y0, 0xFFFFFF);
+			seg.y0 += sy;
+			if((int)incr == i)
+			{
+				i++;
+				seg.x0 += sx;
+			}
+			incr += Xinc;
+		}
+	}
+    mlx_put_image_to_window(lbx->mlx, lbx->win, lbx->img.img, 0, 0);
+	// }
+    // while ((int)seg.x0 != (int)seg.x1 || (int)seg.y0 != (int)seg.y1)
+    // {
+        // my_pixel_put(&lbx->img, seg.x0, seg.y0, 0xFFFFFF);
+        // my_pixel_put(&lbx->img, seg.x1, seg.y1, 0xFFFFFF);
+    // }
+	// my_pixel_put(&lbx->img, seg.x0, seg.y0, 0xFFFFFF);
+	// mlx_put_image_to_window(lbx->mlx, lbx->win, lbx->img.img, 0, 0);
+// 
+
 	// printf("%f\n", big);
 	// printf("%f\n", shortest);
 		// usleep(10000);
-	// printf("start x: %d\n", (int)seg.x0);
-	// printf("end x: %d\n", (int)seg.x1);
 	// printf("sy: %d\n", dy);
 	// printf("sx: %d\n", dx);
 	// printf("err: %f\n", err);
 	// printf("e2: %d\n", e2);
-	// printf("start y: %d\n", (int)seg.y0);
-	// printf("end y:%d\n", (int)seg.y1);
 }
 
 void	print_coord(t_mlx *lbx, t_prime_data *p_data, t_coordinates *coor)
@@ -57,36 +111,35 @@ void	print_coord(t_mlx *lbx, t_prime_data *p_data, t_coordinates *coor)
 	{
 		j = 0;
 		while(j < (int)coor->max_x - 1)
-		{
+	{
 			seg.x0 = (p_data->prime + i)->x;
 			seg.x1 = (p_data->prime + (i + 1))->x;
 			seg.y0 = (p_data->prime + i)->y;
 			seg.y1 = (p_data->prime + (i + 1))->y;
 			draw_line(seg, lbx);
 			seg.x0 = (p_data->prime + i)->x;
-			seg.x1 = (p_data->prime + coor->max_x)->x;
+			seg.x1 = (p_data->prime + (i + coor->max_x))->x;
 			seg.y0 = (p_data->prime + i)->y;
-			seg.y1 = (p_data->prime + coor->max_x)->y;
+			seg.y1 = (p_data->prime + (i + coor->max_x))->y;
 			draw_line(seg, lbx);
-			i++;
+			// usleep(100000);
+			if((int)j == (int)coor->max_x - 1)
+				i += 2;
+			else
+				i++;
 			j++;
 		}
 		k++;
 	}
+			// my_pixel_put(&lbx->img, (p_data->prime + i)->x, (p_data->prime + i)->y, color);
+			// mlx_put_image_to_window(lbx->mlx, lbx->win, lbx->img.img, 0, 0);
 	// {
 		// seg.x0 = (p_data->prime + i)->x;
 		// seg.x1 = (p_data->prime + (i + 1))->x;
 		// seg.y0 = (p_data->prime + i)->y;
-		seg.x0 = 301;
-		seg.x1 = 368;
-		seg.y0 = 300;
-		seg.y1 = 344;
 		// seg.y1 = (p_data->prime + (i + 1))->y;
-		// my_pixel_put(&lbx->img, (p_data->prime + i)->x, (p_data->prime + i)->y, color);
 		// printf("f: %f\n", ((p_data->prime + i)->x) - (int)(p_data->prime + i)->x);
 		// printf("d: %d\n", (int)(p_data->prime + i)->x);
-		// 
-		draw_line(seg, lbx);
 		// printf("x: %f\n", (p_data->prime + i)->x);
 		// printf("y: %f\n", (p_data->prime + i)->y);
 		i++;
